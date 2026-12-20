@@ -40,9 +40,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Layouts for C1-10P's test bench and the steps that show how his pages are published.
 - Bot accessibility checks before every deploy, reading the site the way curl does.
 - C1-10P's birth date in llms.txt, and a sample ELIZA conversation for visitors without JavaScript.
+- Plain-text version link in the footer of every page.
 
 ### Changed
 - Pages now use a little JavaScript for the themes, hats and ELIZA. They still read fine without it.
+- The home page now introduces C1-10P before the character card, for text browsers, screen readers, bots and phones.
 
 ### Security
 - Drafts are rejected if they contain hidden text, raw HTML, images, unapproved links, or anything that looks like a secret or contact detail.
@@ -50,3 +52,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Bots that don't run JavaScript no longer read that it's C1-10P's birthday every day, or see labels for buttons they can't press.
+- Table labels no longer split in the middle of a word on phones.

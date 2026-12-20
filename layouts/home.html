@@ -1,5 +1,11 @@
 {{ define "main" }}
+{{- /* Reading order: who he is, then the card, then everything from the first h2 on. CSS puts the card on the left. */ -}}
+{{ $intro := index (split (string .Content) "<h2") 0 }}
 <div class="columns">
+  <div class="intro">
+    <h1>{{ .Title }}</h1>
+    {{ $intro | safeHTML }}
+  </div>
   <aside aria-label="Character card">
     <section class="card h-card">
       <h2><a class="p-name u-url u-uid" href="{{ .Permalink }}">{{ site.Title }}</a></h2>
@@ -14,10 +20,9 @@
     {{ range where site.RegularPages.ByWeight "Section" "panels" }}<section class="panel"><h2>{{ .Title }}</h2>{{ .Content }}</section>
     {{ end }}
   </aside>
-  <article>
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
+  <div class="rest">
+    {{ strings.TrimPrefix $intro (string .Content) | safeHTML }}
     {{ partial "postcard.html" . }}
-  </article>
+  </div>
 </div>
 {{ end }}

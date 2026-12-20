@@ -82,6 +82,8 @@ class Page(HTMLParser):
         elif any(h for _, h, _ in self.open):
             self.hidden += text
         elif "main" in tags:
+            if text.strip() and "h1" not in self.seen:
+                self.problems.append("has text before its h1, so readers meet it before they know what the page is")
             self.main += text
 
 
@@ -152,6 +154,8 @@ def check_build(site):
             problems.append(f"{url}: can't be reached by following links from the home page")
         if url not in llms:
             problems.append(f"llms.txt: doesn't mention {url}")
+    if BASE + "llms.txt" not in {urljoin(BASE, link) for link in pages[BASE].links}:
+        problems.append("index.html: needs a visible link to llms.txt")
     if not llms.startswith("# ") or len(llms.encode()) > MAX_LLMS:
         problems.append(f"llms.txt: should start with a # heading and stay under {MAX_LLMS:,} bytes")
     robots = urllib.robotparser.RobotFileParser()

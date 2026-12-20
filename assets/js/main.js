@@ -91,14 +91,14 @@ function celebrate(holiday) {
 function sayHi() {
   const banner = document.querySelector(".marquee p");
   if (banner) banner.textContent = "HI!";
-  const article = document.querySelector(".home article");
-  if (!article) return;
+  const heading = document.querySelector(".home h1");
+  if (!heading) return;
   const born = document.querySelector(".dt-bday").textContent;
   const note = document.createElement("p");
   note.id = "birthday";
   note.className = "credit";
   note.textContent = `It's C1-10P's birthday. His first Mastodon message, on ${born}, said “Hi!”, so today the banner does too.`;
-  article.prepend(note);
+  heading.after(note);
 }
 
 function setUpConsole(holiday) {

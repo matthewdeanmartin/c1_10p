@@ -9,10 +9,10 @@ import bot_check as bots  # noqa: E402
 TEXT = "C1-10P is a personal assistant who likes old software and small websites."
 
 
-def page(body=f"<p>{TEXT}</p>", head="", links='<a href="about/">About</a>'):
+def page(body=f"<p>{TEXT}</p>", head="", links='<a href="about/">About</a><a href="llms.txt">Text</a>', before=""):
     return (
         f'<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="D">{head}</head>'
-        f"<body>{links}<main><h1>Hi</h1>{body}</main></body></html>"
+        f"<body>{links}<main>{before}<h1>Hi</h1>{body}</main></body></html>"
     )
 
 
@@ -61,11 +61,13 @@ class BotCheck(unittest.TestCase):
         for expected, body in cases.items():
             with self.subTest(expected):
                 self.assertIn(expected, self.problems(body=body))
+        self.assertIn("text before its h1", self.problems(before="<aside>Card</aside>"))
         self.assertIn("stay away", self.problems(head='<meta name="robots" content="noindex">'))
         self.assertIn("meta refresh", self.problems(head='<meta http-equiv="refresh" content="0">'))
 
     def test_bad_site(self):
         self.assertIn("can't be reached", self.problems(links=""))
+        self.assertIn("visible link to llms.txt", self.problems(links='<a href="about/">About</a>'))
         cases = {
             "doesn't mention": {"llms.txt": f"# C1-10P\n{bots.BASE}\n"},
             "turns away GPTBot": {"robots.txt": "User-agent: GPTBot\nDisallow: /\n"},

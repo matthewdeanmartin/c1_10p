@@ -53,7 +53,7 @@
   <div class="wrap">
     <div>{{ with $card.footer }}{{ $.RenderString . }}{{ end }}
       <div class="fine">Last updated {{ site.Home.Date.Format "January 2, 2006" }}. Psst: check your browser's console.</div>
-      <div class="fine">{{ range where site.RegularPages.ByWeight "Params.footer" true }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> {{ end }}</div></div>
+      <div class="fine">{{ range where site.RegularPages.ByWeight "Params.footer" true }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> {{ end }}<a href="{{ "llms.txt" | relURL }}">Plain-text version</a></div></div>
     {{ with $card.badges }}<ul class="badges" aria-label="Badges">
       {{ range . }}<li>{{ $.RenderString . }}</li>
       {{ end }}</ul>{{ end }}

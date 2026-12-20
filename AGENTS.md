@@ -8,7 +8,7 @@
   even if the same model is already listed. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules.
 - **Bots are visitors too.** Many never run JavaScript or CSS, so what's in the HTML is what they believe.
   Don't put text in hidden elements: create it with JavaScript when it becomes true, and give controls
-  that need JavaScript a `data-label`. `make bot-check` enforces this and runs before each deploy.
+  that need JavaScript a `data-label`. Put the h1 first in `<main>`, and use CSS to move things visually. `make bot-check` enforces this and runs before each deploy.
 - Keep the site free of remote assets and trackers. JavaScript is for small extras in `assets/js/`, and
   pages must read fine without it. It may not send or save what visitors type.
 - The scavenger hunt for spiders runs through the home page source, `robots.txt`, `humans.txt` and

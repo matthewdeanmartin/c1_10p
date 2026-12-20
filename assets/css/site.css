@@ -42,7 +42,10 @@ nav a:hover, nav a[aria-current] { color: #fff; background: var(--dark); border-
 @media (prefers-reduced-motion: reduce) { .marquee p { animation: none; width: auto; text-align: center; } }
 main { flex: 1; padding-block: 2.25rem 4rem; overflow-wrap: anywhere; }
 main:focus { outline: none; }
-.columns { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 2.5rem; }
+.columns { display: grid; grid-template: "card intro" auto "card rest" 1fr / 19rem minmax(0, 1fr); column-gap: 2.5rem; }
+.intro { grid-area: intro; }
+.columns aside { grid-area: card; }
+.rest { grid-area: rest; min-width: 0; }
 .narrow { max-width: 48rem; margin: auto; }
 h1, h2, h3 { color: var(--heading); line-height: 1.2; }
 h1, h2 { font-family: Georgia, Cambria, "Times New Roman", serif; }
@@ -54,7 +57,7 @@ hr { border: 0; height: 0.3rem; margin-block: 2rem; background: linear-gradient(
 blockquote { margin-inline: 0; padding-left: 1rem; border-left: 0.3rem solid var(--cool); }
 pre { background: var(--darker); color: #fff; padding: 1rem; overflow: auto; line-height: 1.25; white-space: pre-wrap; }
 table { border-collapse: collapse; }
-th, td { border: 1px solid var(--line); padding: 0.5rem 0.65rem; text-align: left; }
+th, td { overflow-wrap: break-word; border: 1px solid var(--line); padding: 0.5rem 0.65rem; text-align: left; }
 th { background: var(--pale); }
 .panel { border: 1px solid var(--line); margin-bottom: 1.25rem; }
 .panel h2 { margin: 0; padding: 0.5rem 0.9rem; font-size: 1.1rem; color: #fff; background: var(--dark); }
@@ -108,17 +111,17 @@ footer .wrap { padding-block: 1.8rem; }
 .badges li:nth-child(4n) { background: #000; }
 .badges a { display: block; color: inherit; text-decoration: none; }
 .badges strong { display: block; }
-@media (max-width: 48rem) { .columns { grid-template-columns: 1fr; } nav a { padding-inline: 0.65rem; }
+@media (max-width: 48rem) { .columns { grid-template: "intro" "card" "rest" / minmax(0, 1fr); } nav a { padding-inline: 0.65rem; }
   .page-how-it-gets-published main ol { flex-direction: column; }
   .page-how-it-gets-published main li + li::before { content: "↓"; left: 50%; top: -1.25rem; }
 }
-@media (max-width: 64rem) { :root[data-text="large"] .columns { grid-template-columns: 1fr; } }
+@media (max-width: 64rem) { :root[data-text="large"] .columns { grid-template: "intro" "card" "rest" / minmax(0, 1fr); } }
 @media (max-width: 24rem) { .card dl div { grid-template-columns: 1fr; gap: 0; } .say { flex-wrap: wrap; } }
 
 /* Printing the home page gives a trading card, 2.5 by 3.5 inches. Other pages print as plain text. */
 @media print {
   :root, :root[data-theme] { color-scheme: light; font-size: 100%; }
-  header, nav, footer, .marquee, .skip, .home article, .home .panel { display: none; }
+  header, nav, footer, .marquee, .skip, .intro, .rest, .home .panel { display: none; }
   body, .columns { display: block; min-height: 0; }
   main { padding: 0; }
   .home .card { width: 2.5in; min-height: 3.5in; margin: 0; font-size: 8pt; line-height: 1.35; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
