@@ -1,4 +1,5 @@
 import { ageInDays, birthdayOn, isNight, moonOn } from "./clock.js";
+import { setUpCopyButtons } from "./copy.js";
 import { createEliza } from "./eliza.js";
 import { holidayOn } from "./holidays.js";
 
@@ -21,6 +22,23 @@ function setUpThemeButton() {
   });
   system.addEventListener("change", label);
   label();
+  button.hidden = false;
+}
+
+function setUpTextButton() {
+  const button = document.getElementById("text-size");
+  const show = () => button.setAttribute("aria-pressed", root.dataset.text === "large");
+  button.addEventListener("click", () => {
+    if (root.dataset.text === "large") delete root.dataset.text;
+    else root.dataset.text = "large";
+    try {
+      localStorage.setItem("text", root.dataset.text ?? "normal");
+    } catch {
+      // Storage is blocked. The choice lasts until the next page.
+    }
+    show();
+  });
+  show();
   button.hidden = false;
 }
 
@@ -69,6 +87,14 @@ function celebrate(holiday) {
   }
 }
 
+/** On his birthday the banner says what his first message said. */
+function sayHi() {
+  const banner = document.querySelector(".marquee p");
+  if (banner) banner.textContent = "HI!";
+  const note = document.getElementById("birthday");
+  if (note) note.hidden = false;
+}
+
 function setUpConsole(holiday) {
   window.eliza = createEliza();
   console.log(`%c${holiday ? `${holiday.greeting} ` : ""}ELIZA is in.`, "font: bold 1.4em Georgia, serif");
@@ -103,8 +129,12 @@ function setUpElizaPage() {
 }
 
 const time = currentTime();
-const holiday = birthdayOn(birthday, time) ?? holidayOn(time);
+const isBirthday = birthdayOn(birthday, time);
+const holiday = isBirthday ?? holidayOn(time);
 setUpThemeButton();
+setUpTextButton();
+setUpCopyButtons();
+if (isBirthday) sayHi();
 showAge(time);
 showMoon(time);
 if (isNight(time)) dressRobots("night-eyes.svg");

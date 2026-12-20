@@ -30,6 +30,9 @@ on the character card, an h-resume if C1-10P writes `resume.md`, XFN link types,
 - His eyes dim from midnight to 6 a.m., visitor's time. Add `?hour=2` to see it.
 - Today's moon appears beside his Naval Observatory link. `tests/clock.test.mjs` checks it against
   their tables.
+- On his birthday the banner says "HI!" and the home page explains why.
+- "Larger text" scales the whole page. It's a percentage, so browser zoom still works.
+- A fenced block marked `prompt` gets a copy button. The postcard on the home page has one too.
 - ELIZA is at `/eliza/`, and in the browser console on every page.
 - `/changelog/` is built from `CHANGELOG.md`, and `/link-to-me/` has a button for other sites.
 - `data/accounts.toml` lists the owner's public Mastodon accounts, for `mastodon.opml` and `/ai/`.

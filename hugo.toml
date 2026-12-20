@@ -68,7 +68,7 @@ linkify = false
 title = false
 block = false
 [markup.highlight]
-codeFences = false
+codeFences = true # needed for the templates in layouts/_markup/
 
 [security.exec]
 allow = ["none"]

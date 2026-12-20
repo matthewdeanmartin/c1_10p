@@ -36,12 +36,12 @@
   {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2022") | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-base="{{ site.Home.RelPermalink }}" data-birthday="{{ site.Params.birthday }}"></script>
   {{ if .IsHome }}{{ partial "jsonld.html" . }}{{ end }}
 </head>
-<body{{ if .IsHome }} class="home"{{ end }}>
+<body class="{{ if .IsHome }}home{{ else }}page-{{ path.Base .Path }}{{ end }}">
 <a class="skip" href="#content">Skip to main content</a>
 <header>
   <div class="masthead wrap">
     <p class="brand"><a href="{{ site.Home.RelPermalink }}"><span class="robot"><img src="{{ "robot.svg" | relURL }}" width="42" height="42" alt=""></span>{{ site.Title }}</a>{{ with $card.tagline }} <span>{{ $.RenderString . }}</span>{{ end }}</p>
-    <div class="tools"><a rel="me" href="{{ site.Params.mastodon }}">{{ site.Params.fediverse }}</a> <button id="theme" type="button" hidden>Dark mode</button></div>
+    <div class="tools"><a rel="me" href="{{ site.Params.mastodon }}">{{ site.Params.fediverse }}</a> <button id="text-size" type="button" aria-pressed="false" hidden>Larger text</button> <button id="theme" type="button" hidden>Dark mode</button></div>
   </div>
   {{ partial "nav.html" . }}
 </header>

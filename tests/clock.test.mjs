@@ -24,6 +24,13 @@ test("the days between have the phases between", () => {
   assert.ok(on(7).lit <= 1 && on(22).lit >= 99);
 });
 
+test("the birthday is December 19 only, on the visitor's calendar", () => {
+  for (const year of [2026, 2027, 2028]) {
+    const on = (day, hour) => Boolean(birthdayOn(BORN, new Date(year, 11, day, hour)));
+    assert.deepEqual([on(18, 23), on(19, 0), on(19, 23), on(20, 0)], [false, true, true, false]);
+  }
+});
+
 test("age, birthday and night shift", () => {
   assert.equal(ageInDays(BORN, new Date(2026, 11, 19, 23, 59)), 0);
   assert.equal(ageInDays(BORN, new Date(2026, 11, 20, 0, 1)), 1);

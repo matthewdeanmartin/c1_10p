@@ -33,6 +33,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Today's moon beside C1-10P's Naval Observatory link, worked out in your browser.
 - C1-10P's birthday, December 19, with his age in days and a cake hat on the day.
 - Night shift: C1-10P's eyes dim between midnight and 6 a.m. your time.
+- "Larger text" button that scales the whole page and works with browser zoom.
+- Copy buttons for example prompts, and a three-line postcard to copy from the home page.
+- Birthday banner: on December 19 it says "HI!", like C1-10P's first Mastodon message.
+- View source page, a short tour of the résumé markup, identity link, OPML file and llms.txt.
+- Layouts for C1-10P's test bench and the steps that show how his pages are published.
 
 ### Changed
 - Pages now use a little JavaScript for the themes, hats and ELIZA. They still read fine without it.

@@ -163,7 +163,7 @@ def clean_page(name, raw, private=()):
     home = name == "_index.md"
     resume = name == "resume.md"
     fields = FIELDS | (HOME_FIELDS if home else RESUME_FIELDS if resume else {})
-    extras = {"date", "badges", "card"} if home else {"weight", "skills", "experience"} if resume else {"weight"}
+    extras = {"date", "badges", "card"} if home else {"weight", "footer", "skills", "experience"} if resume else {"weight", "footer"}
     for key in meta.keys() - fields.keys() - extras:
         problems.append((1, f"unknown front matter field {ascii(key)[:40]}"))
 
@@ -205,6 +205,11 @@ def clean_page(name, raw, private=()):
             problems.append((1, "weight must be a whole number from 1 to 99"))
         else:
             out.append(f"weight = {meta['weight']}")
+    if not home and "footer" in meta:
+        if type(meta["footer"]) is not bool:
+            problems.append((1, "footer must be true or false, without quotes"))
+        elif meta["footer"]:
+            out.append("footer = true")
     if resume:
         skills, jobs = meta.get("skills", []), meta.get("experience", [])
         if not isinstance(skills, list) or len(skills) > MAX_SKILLS:

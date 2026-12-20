@@ -70,6 +70,8 @@ class Gate(unittest.TestCase):
         self.assertIn("unknown", problems("x", '+++\ntitle = "a"\nurl = "/z"\n+++\n'))
         self.assertIn("unknown", problems("x", '+++\ntitle = "a"\nmarquee = "z"\n+++\n'))
         self.assertIn("title: invisible", problems("x", '+++\ntitle = "a\\u200b"\n+++\n'))
+        self.assertIn("footer must", problems("x", '+++\ntitle = "a"\nfooter = "yes"\n+++\n'))
+        self.assertIn("\nfooter = true\n", site.clean_page("x.md", b'+++\ntitle = "a"\nfooter = true\n+++\nx\n')[0])
         self.assertIn("weight must", problems("x", '+++\ntitle = "a"\nweight = 1234567\n+++\n'))
         self.assertIn("future", str(self.home(head='+++\ntitle = "a"\ndate = 2999-01-02\n')[1]))
         self.assertIn("date is required", str(self.home(head='+++\ntitle = "a"\n')[1]))

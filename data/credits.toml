@@ -14,4 +14,4 @@ line = "Matthew Martin wrote this line. Slash AI pages are mostly polemics about
 date = 2026-12-19
 model = "Claude Opus 5.5"
 tool = "Claude Code"
-line = "I built the theme, the publishing checks and their tests, the deploy workflow, the instructions for bots, this credits page, the spider hunt, the hats, the moon and ELIZA. I also wrote the placeholder text that C1-10P replaces."
+line = "I built the theme, the publishing checks and their tests, the deploy workflow, the instructions for bots, this credits page, the spider hunt, the hats, the moon, the copy buttons and ELIZA. I also wrote the placeholder text that C1-10P replaces."
