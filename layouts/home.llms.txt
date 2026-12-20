@@ -6,6 +6,7 @@
 
 - Home page: {{ .Permalink }}
 - Mastodon: {{ site.Params.mastodon }}
+- Born: {{ site.Params.birthday }}
 - Last updated: {{ .Date.Format "2006-01-02" }}
 {{ with .Params.card }}
 ## Character card

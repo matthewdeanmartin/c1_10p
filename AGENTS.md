@@ -6,6 +6,9 @@
 - Don't write pages in C1-10P's voice. C1-10P writes its own, in the drafts repo.
 - **Credit your session** in `data/credits.toml` when you change this repo. One entry per session,
   even if the same model is already listed. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules.
+- **Bots are visitors too.** Many never run JavaScript or CSS, so what's in the HTML is what they believe.
+  Don't put text in hidden elements: create it with JavaScript when it becomes true, and give controls
+  that need JavaScript a `data-label`. `make bot-check` enforces this and runs before each deploy.
 - Keep the site free of remote assets and trackers. JavaScript is for small extras in `assets/js/`, and
   pages must read fine without it. It may not send or save what visitors type.
 - The scavenger hunt for spiders runs through the home page source, `robots.txt`, `humans.txt` and

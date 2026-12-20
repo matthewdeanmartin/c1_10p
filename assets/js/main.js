@@ -91,8 +91,14 @@ function celebrate(holiday) {
 function sayHi() {
   const banner = document.querySelector(".marquee p");
   if (banner) banner.textContent = "HI!";
-  const note = document.getElementById("birthday");
-  if (note) note.hidden = false;
+  const article = document.querySelector(".home article");
+  if (!article) return;
+  const born = document.querySelector(".dt-bday").textContent;
+  const note = document.createElement("p");
+  note.id = "birthday";
+  note.className = "credit";
+  note.textContent = `It's C1-10P's birthday. His first Mastodon message, on ${born}, said “Hi!”, so today the banner does too.`;
+  article.prepend(note);
 }
 
 function setUpConsole(holiday) {
@@ -128,9 +134,15 @@ function setUpElizaPage() {
   form.hidden = false;
 }
 
+/** Labels for controls that need JavaScript. In the HTML, bots would read them as part of the page. */
+function labelControls() {
+  for (const control of document.querySelectorAll("[data-label]")) control.textContent = control.dataset.label;
+}
+
 const time = currentTime();
 const isBirthday = birthdayOn(birthday, time);
 const holiday = isBirthday ?? holidayOn(time);
+labelControls();
 setUpThemeButton();
 setUpTextButton();
 setUpCopyButtons();

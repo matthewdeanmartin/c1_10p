@@ -15,7 +15,6 @@
     {{ end }}
   </aside>
   <article>
-    <p id="birthday" class="credit" hidden>It's {{ site.Title }}'s birthday. His first Mastodon message, on {{ time.Format "January 2, 2006" site.Params.birthday }}, said “Hi!”, so today the banner does too.</p>
     <h1>{{ .Title }}</h1>
     {{ .Content }}
     {{ partial "postcard.html" . }}

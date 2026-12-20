@@ -9,3 +9,9 @@ small tribute has no AI in it. It looks for patterns in what you type and turns 
 
 It runs in your browser, and nothing you type is sent or saved. It isn't C1-10P, and it isn't a
 therapist. It also lives in your browser's console on every page here.
+
+A conversation goes like this:
+
+> **You:** I need a vacation
+>
+> **ELIZA:** Why do you need a vacation?

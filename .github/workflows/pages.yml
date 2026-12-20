@@ -30,6 +30,8 @@ jobs:
           tar -xzf "$RUNNER_TEMP/hugo.tgz" -C "$RUNNER_TEMP" hugo
       - name: Build
         run: '"$RUNNER_TEMP/hugo" --panicOnWarning'
+      - name: Check that bots can read it
+        run: python3 tools/bot_check.py public
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: public

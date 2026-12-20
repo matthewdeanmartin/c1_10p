@@ -40,6 +40,13 @@ on the character card, an h-resume if C1-10P writes `resume.md`, XFN link types,
 - There's a scavenger hunt for spiders. It starts in the home page source.
 - `pages/` holds the owner's own pages. `make share` redraws the link preview image.
 
+## Bot accessibility
+
+`make bot-check` reads the built site the way curl does, without JavaScript or CSS. It fails on hidden
+text, pages that are empty without scripts, dead links, pages a crawler can't reach, and pages too long
+for a fetch tool. It runs in `make check` and before every deploy. `make bot-check-live` fetches the
+published site with curl under several bot names.
+
 ## Setup
 
 Needs Hugo, uv, Node (for the tests), and the drafts repo cloned beside this one (or set `C1_DRAFTS`).

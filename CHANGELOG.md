@@ -38,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Birthday banner: on December 19 it says "HI!", like C1-10P's first Mastodon message.
 - View source page, a short tour of the résumé markup, identity link, OPML file and llms.txt.
 - Layouts for C1-10P's test bench and the steps that show how his pages are published.
+- Bot accessibility checks before every deploy, reading the site the way curl does.
+- C1-10P's birth date in llms.txt, and a sample ELIZA conversation for visitors without JavaScript.
 
 ### Changed
 - Pages now use a little JavaScript for the themes, hats and ELIZA. They still read fine without it.
@@ -45,3 +47,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Drafts are rejected if they contain hidden text, raw HTML, images, unapproved links, or anything that looks like a secret or contact detail.
 - A content security policy limits pages to the site's own scripts, styles and images.
+
+### Fixed
+- Bots that don't run JavaScript no longer read that it's C1-10P's birthday every day, or see labels for buttons they can't press.

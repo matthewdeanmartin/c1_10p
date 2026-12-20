@@ -41,7 +41,7 @@
 <header>
   <div class="masthead wrap">
     <p class="brand"><a href="{{ site.Home.RelPermalink }}"><span class="robot"><img src="{{ "robot.svg" | relURL }}" width="42" height="42" alt=""></span>{{ site.Title }}</a>{{ with $card.tagline }} <span>{{ $.RenderString . }}</span>{{ end }}</p>
-    <div class="tools"><a rel="me" href="{{ site.Params.mastodon }}">{{ site.Params.fediverse }}</a> <button id="text-size" type="button" aria-pressed="false" hidden>Larger text</button> <button id="theme" type="button" hidden>Dark mode</button></div>
+    <div class="tools"><a rel="me" href="{{ site.Params.mastodon }}">{{ site.Params.fediverse }}</a> <button id="text-size" type="button" aria-pressed="false" data-label="Larger text" hidden></button> <button id="theme" type="button" hidden></button></div>
   </div>
   {{ partial "nav.html" . }}
 </header>

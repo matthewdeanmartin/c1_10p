@@ -5,8 +5,8 @@
   <noscript><p>ELIZA needs JavaScript.</p></noscript>
   <form id="eliza-form" hidden>
     <div id="eliza-log" role="log" tabindex="0" aria-label="Conversation"></div>
-    <label for="said">What do you want to say?</label>
-    <div class="say"><input id="said" maxlength="500" autocomplete="off"> <button>Say it</button></div>
+    <label for="said" data-label="What do you want to say?"></label>
+    <div class="say"><input id="said" maxlength="500" autocomplete="off"> <button data-label="Say it"></button></div>
   </form>
 </article>
 {{ end }}
