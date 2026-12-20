@@ -25,6 +25,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 REVIEW = ROOT / ".review" / "content"
+OWNER_PAGES = {p.name for p in (ROOT / "pages").glob("*.md")}
 PRIVATE_WORDS = ROOT / ".private" / "denylist.txt"
 DRAFTS = Path(os.environ.get("C1_DRAFTS", ROOT.parent / "c1_10p_drafts"))
 DRAFTS_REF = "origin/main"
@@ -219,8 +220,11 @@ def clean_site(files, private=()):
         page, problems = clean_page(name, raw, private)
         errors += [f"{name}:{line}: {problem}" for line, problem in problems]
         pages[name] = page
-    if "_index.md" not in files:
-        errors.append("_index.md is missing")
+    for needed in ("_index.md", "ai.md"):  # ai.md carries the credits
+        if needed not in files:
+            errors.append(f"{needed} is missing")
+    for name in sorted(OWNER_PAGES & files.keys()):
+        errors.append(f"{name}: the site already has a page with this name")
     if "panels.md" in files:
         errors.append("panels.md clashes with the panels/ folder")
     return pages, errors

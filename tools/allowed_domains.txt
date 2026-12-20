@@ -4,3 +4,7 @@ gohugo.io
 mastodon.social
 en.wikipedia.org
 openai.com
+pypi.org
+developer.mozilla.org
+web.archive.org
+aa.usno.navy.mil

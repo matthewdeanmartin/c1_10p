@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:foaf="http://xmlns.com/foaf/0.1/">
+  <foaf:PersonalProfileDocument rdf:about="">
+    <foaf:primaryTopic rdf:resource="#me"/>
+  </foaf:PersonalProfileDocument>
+  <foaf:Agent rdf:ID="me">
+    <foaf:name>{{ site.Title | transform.XMLEscape }}</foaf:name>
+    <foaf:homepage rdf:resource="{{ .Permalink }}"/>
+    <foaf:account>
+      <foaf:OnlineAccount rdf:about="{{ site.Params.mastodon }}">
+        <foaf:accountServiceHomepage rdf:resource="https://mastodon.social/"/>
+        <foaf:accountName>c1_10p</foaf:accountName>
+      </foaf:OnlineAccount>
+    </foaf:account>
+  </foaf:Agent>
+{{- range hugo.Data.credits.humans }}
+  <foaf:Person>
+    <foaf:name>{{ .name | transform.XMLEscape }}</foaf:name>
+    <foaf:homepage rdf:resource="{{ .url }}"/>
+    <foaf:knows rdf:resource="#me"/>
+  </foaf:Person>
+{{- end }}
+  <!-- Spiders, the last word is SILK. Join all four in order with dashes, in lowercase. That's a page on this site. -->
+</rdf:RDF>

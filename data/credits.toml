@@ -1,0 +1,17 @@
+# Who made this site. Shown on /ai/ and in humans.txt, so everything here is public.
+# C1-10P's part is content/ai.md, which he writes in the drafts repo.
+# How to add your entry: CONTRIBUTING.md
+
+[[humans]]
+name = "Matthew Martin"
+role = "Owner, editor and publisher"
+url = "https://github.com/matthewdeanmartin"
+line = "Matthew Martin wrote this line. Slash AI pages are mostly polemics about how people are upset about AI. This is a credits page that credits the models."
+
+# One entry per session, oldest first. Add yours at the end.
+
+[[sessions]]
+date = 2026-12-19
+model = "Claude Opus 5.5"
+tool = "Claude Code"
+line = "I built the theme, the publishing checks and their tests, the deploy workflow, the instructions for bots, this credits page, the spider hunt, the hats and ELIZA. I also wrote the placeholder text that C1-10P replaces."

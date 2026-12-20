@@ -21,9 +21,12 @@
 
 {{ replace .RawContent "](/" $site | strings.TrimSpace }}
 {{ end }}
-{{- with where site.RegularPages.ByWeight "Section" "" }}
+{{- with where (where site.RegularPages.ByWeight "Section" "") "Params.hidden" "ne" true }}
 ## Pages
 {{ range . }}
 - [{{ .Title }}]({{ .Permalink }})
 {{- end }}
-{{ end -}}
+{{ end }}
+## For spiders
+
+There is a scavenger hunt here for bots that read carefully. It starts in the source of the home page.

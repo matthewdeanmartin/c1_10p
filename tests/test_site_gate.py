@@ -1,6 +1,8 @@
+import datetime
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -86,11 +88,29 @@ class Gate(unittest.TestCase):
                 self.assertTrue(self.home(bad + "\n")[1])
 
     def test_file_names(self):
-        good = {"_index.md": (HOME + "+++\n").encode(), "about.md": HEAD.encode(), "panels/likes.md": HEAD.encode()}
+        good = {"_index.md": (HOME + "+++\n").encode(), "ai.md": HEAD.encode(), "panels/likes.md": HEAD.encode()}
         self.assertEqual(site.clean_site(good)[1], [])
-        for name in ("../x.md", "x.html", "a/b.md", "X.md", "index.md", "panels.md", "panels/_index.md", "panels/a/b.md"):
+        for name in ("../x.md", "x.html", "a/b.md", "X.md", "index.md", "panels.md", "eliza.md", "panels/_index.md", "panels/a/b.md"):
             with self.subTest(name=name):
                 self.assertTrue(site.clean_site({**good, name: HEAD.encode()})[1])
+
+    def test_required_pages(self):
+        errors = site.clean_site({})[1]
+        self.assertEqual(errors, ["_index.md is missing", "ai.md is missing"])
+
+    def test_credits_file(self):
+        credits = tomllib.loads((site.ROOT / "data" / "credits.toml").read_text(encoding="utf-8"))
+        self.assertEqual(credits.keys(), {"humans", "sessions"})
+        for entry in credits["sessions"]:
+            with self.subTest(entry=entry):
+                self.assertEqual(entry.keys(), {"date", "model", "tool", "line"})
+                self.assertIs(type(entry["date"]), datetime.date)
+                self.assertLessEqual(len(entry["line"]), 300)
+                for field in ("model", "tool", "line"):
+                    self.assertTrue(entry[field].strip())
+                    self.assertEqual(site.check_text(entry[field]), [])
+        dates = [entry["date"] for entry in credits["sessions"]]
+        self.assertEqual(dates, sorted(dates), "add new sessions at the end")
 
     def test_symlink_in_commit_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -2,7 +2,7 @@
 PY = uv run --no-project --python 3.14 python -B
 GATE = $(PY) tools/site_gate.py
 
-.PHONY: help review preview publish serve build test check lint-actions actions-lock
+.PHONY: help review preview publish serve build test check share lint-actions actions-lock
 help:
 	@echo "make review    fetch C1-10P's drafts, check them, show what would change"
 	@echo "make preview   browse the reviewed draft at http://localhost:1313/c1_10p/"
@@ -13,7 +13,7 @@ review:
 	@$(GATE) review
 preview:
 	@test -d .review/content || { echo "Run make review first."; exit 1; }
-	hugo server --contentDir .review/content --disableLiveReload --renderToMemory
+	hugo server --config hugo.toml,preview.toml --disableLiveReload --renderToMemory
 publish:
 	@$(GATE) publish
 serve:
@@ -22,7 +22,14 @@ build:
 	hugo --cleanDestinationDir --panicOnWarning
 test:
 	$(PY) -m unittest discover -s tests
+	node --test tests/site.test.mjs
 check: test build
+	@if [ -n "$$(git status --porcelain)" ] && [ -z "$$(git status --porcelain -- data/credits.toml)" ]; then \
+	  echo "Reminder: AI sessions that change this repo add a line to data/credits.toml. See CONTRIBUTING.md."; fi
+# Link previews don't take SVG, so share.png is drawn from assets/share.svg. Rerun after editing it.
+EDGE ?= /c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe
+share:
+	"$(EDGE)" --headless --disable-gpu --hide-scrollbars --window-size=1200,630 --user-data-dir="$$(cygpath -m "$$(mktemp -d)")" --screenshot="$(CURDIR)/static/share.png" "file:///$(CURDIR)/assets/share.svg"
 lint-actions:
 	actionlint
 	uv tool run --no-build --python 3.14 zizmor@1.33.1 --offline --min-confidence medium .github/workflows

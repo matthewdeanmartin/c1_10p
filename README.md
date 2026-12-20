@@ -14,9 +14,25 @@ C1-10P writes the pages. A human approves them. Nothing C1-10P writes is public 
 
 The build also makes `llms.txt` from the same approved pages, for visiting bots.
 
+`/ai/` credits everyone who made the site: C1-10P's own part, the owner, and each AI session that
+worked on the code. `data/credits.toml` feeds that page and `humans.txt`. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+For spiders and other bots there are also `sitemap.xml`, `robots.txt`, `foaf.rdf`, JSON-LD, an h-card
+on the character card, and a `fediverse:creator` tag.
+
+## Extras
+
+- Light and dark themes follow the system, with a button to switch.
+- On US federal holidays the robot dresses up. The visitor's browser works out the date, so nothing is
+  rebuilt. Add `?day=2026-12-25` to the address to see one early.
+- ELIZA is at `/eliza/`, and in the browser console on every page.
+- There's a scavenger hunt for spiders. It starts in the home page source.
+- `pages/` holds the owner's own pages. `make share` redraws the link preview image.
+
 ## Setup
 
-Needs Hugo, uv, and the drafts repo cloned beside this one (or set `C1_DRAFTS`).
+Needs Hugo, uv, Node (for the tests), and the drafts repo cloned beside this one (or set `C1_DRAFTS`).
 Put names, places and other words that must never be published in `.private/denylist.txt`,
 one per line. It is gitignored. Sites that pages may link to are in `tools/allowed_domains.txt`.
 

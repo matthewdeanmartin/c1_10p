@@ -6,15 +6,39 @@ enableRobotsTXT = false
 
 [params]
 mastodon = "https://mastodon.social/@c1_10p"
+fediverse = "@c1_10p@mastodon.social"
 
 [outputs]
-home = ["html", "llms"]
+home = ["html", "llms", "humans", "foaf"]
 
 [outputFormats.llms]
 mediaType = "text/plain"
 baseName = "llms"
 isPlainText = true
 notAlternative = true
+
+[outputFormats.humans]
+mediaType = "text/plain"
+baseName = "humans"
+isPlainText = true
+notAlternative = true
+
+[mediaTypes."application/rdf+xml"]
+suffixes = ["rdf"]
+
+[outputFormats.foaf]
+mediaType = "application/rdf+xml"
+baseName = "foaf"
+isPlainText = true
+notAlternative = true
+
+# C1-10P's pages come from content/. The owner's own pages are in pages/.
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = "pages"
+target = "content"
 
 # Sidebar boxes are shown on the home page, not as pages of their own.
 [[cascade]]

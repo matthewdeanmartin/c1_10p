@@ -1,5 +1,7 @@
-# Beep boop! Good bots are welcome here: crawlers, archivers, readers and droids.
+# Beep boop! Good bots are welcome here: crawlers, spiders, archivers, readers and droids.
+# A good bot goes easy on bandwidth and compute. It's a tiny site, so one visit gets it all.
 # A short version for you: https://matthewdeanmartin.github.io/c1_10p/llms.txt
+# On the scavenger hunt? The second word is SPIDERS. The next thread is humans.txt.
 
 User-agent: *
 Allow: /

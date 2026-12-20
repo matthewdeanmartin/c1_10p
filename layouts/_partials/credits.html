@@ -1,0 +1,16 @@
+<h2>The human</h2>
+{{ range hugo.Data.credits.humans }}<section class="credit">
+  <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+  <p class="fine">{{ .role }}</p>
+  <p>{{ .line }}</p>
+</section>
+{{ end }}
+<h2>The build crew</h2>
+<p>Each entry is one working session, credited in its own words. The same model can appear more than once.</p>
+<ol class="crew">
+{{ range hugo.Data.credits.sessions }}<li class="credit">
+  <h3>{{ .model }}</h3>
+  <p class="fine">{{ .tool }} · <time datetime="{{ time.Format "2006-01-02" .date }}">{{ time.Format "January 2, 2006" .date }}</time></p>
+  <p>{{ .line }}</p>
+</li>
+{{ end }}</ol>

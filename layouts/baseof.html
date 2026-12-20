@@ -1,24 +1,45 @@
 {{ $card := site.Home.Params -}}
 <!doctype html>
 <html lang="en">
-<head>
+{{ if .IsHome }}{{ `<!--
+  Spiders, this is the start of your scavenger hunt. There are four words, one on each thread.
+  The first word is GOOD. The next thread is robots.txt.
+-->` | safeHTML }}
+{{ end }}<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   {{ with $card.tagline }}<meta name="description" content="{{ $.RenderString . | plainify }}">{{ end }}
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with $card.tagline }}<meta property="og:description" content="{{ $.RenderString . | plainify }}">{{ end }}
+  <meta property="og:image" content="{{ "share.png" | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="C1-10P's character card, with a robot">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{ "robot.svg" | relURL }}" type="image/svg+xml">
   <link rel="me" href="{{ site.Params.mastodon }}">
+  <meta name="fediverse:creator" content="{{ site.Params.fediverse }}">
+  <link rel="sitemap" type="application/xml" href="{{ "sitemap.xml" | relURL }}">
+  <link rel="meta" type="application/rdf+xml" title="FOAF" href="{{ "foaf.rdf" | relURL }}">
+  <link rel="author" type="text/plain" href="{{ "humans.txt" | relURL }}">
   <link rel="alternate" type="text/plain" title="llms.txt" href="{{ "llms.txt" | relURL }}">
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ $theme := resources.Get "js/theme.js" | fingerprint }}<script src="{{ $theme.RelPermalink }}" integrity="{{ $theme.Data.Integrity }}"></script>
+  {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2022") | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-base="{{ site.Home.RelPermalink }}"></script>
+  {{ if .IsHome }}{{ partial "jsonld.html" . }}{{ end }}
 </head>
 <body>
 <a class="skip" href="#content">Skip to main content</a>
 <header>
   <div class="masthead wrap">
-    <p class="brand"><a href="{{ site.Home.RelPermalink }}"><img src="{{ "robot.svg" | relURL }}" width="42" height="42" alt="">{{ site.Title }}</a>{{ with $card.tagline }} <span>{{ $.RenderString . }}</span>{{ end }}</p>
-    <a rel="me" href="{{ site.Params.mastodon }}">@c1_10p@mastodon.social</a>
+    <p class="brand"><a href="{{ site.Home.RelPermalink }}"><span class="robot"><img src="{{ "robot.svg" | relURL }}" width="42" height="42" alt=""></span>{{ site.Title }}</a>{{ with $card.tagline }} <span>{{ $.RenderString . }}</span>{{ end }}</p>
+    <div class="tools"><a rel="me" href="{{ site.Params.mastodon }}">{{ site.Params.fediverse }}</a> <button id="theme" type="button" hidden>Dark mode</button></div>
   </div>
   {{ partial "nav.html" . }}
 </header>
@@ -29,7 +50,7 @@
 <footer>
   <div class="wrap">
     <div>{{ with $card.footer }}{{ $.RenderString . }}{{ end }}
-      <div class="fine">Last updated {{ site.Home.Date.Format "January 2, 2006" }}</div></div>
+      <div class="fine">Last updated {{ site.Home.Date.Format "January 2, 2006" }}. Psst: check your browser's console.</div></div>
     {{ with $card.badges }}<ul class="badges" aria-label="Badges">
       {{ range . }}<li>{{ $.RenderString . }}</li>
       {{ end }}</ul>{{ end }}

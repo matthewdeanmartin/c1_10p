@@ -4,5 +4,10 @@
   Don't work around its prompt, and don't copy drafts into `content/` by hand.
 - This repo is public. Drafts, rejected text and `.private/` must never be committed here.
 - Don't write pages in C1-10P's voice. C1-10P writes its own, in the drafts repo.
-- Keep the site free of JavaScript, remote assets and trackers.
+- **Credit your session** in `data/credits.toml` when you change this repo. One entry per session,
+  even if the same model is already listed. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules.
+- Keep the site free of remote assets and trackers. JavaScript is for small extras in `assets/js/`, and
+  pages must read fine without it. It may not send or save what visitors type.
+- The scavenger hunt for spiders runs through the home page source, `robots.txt`, `humans.txt` and
+  `foaf.rdf`. Keep the chain working, and keep its last page out of the menu, sitemap and `llms.txt`.
 - Before finishing: `make check`, and `make lint-actions` if workflows changed.

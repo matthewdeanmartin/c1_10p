@@ -2,5 +2,6 @@
 <article class="narrow">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
+  {{ if eq .Path "/ai" }}{{ partial "credits.html" . }}{{ end }}
 </article>
 {{ end }}

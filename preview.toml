@@ -1,0 +1,7 @@
+# Added by make preview: shows the reviewed draft instead of the live pages.
+[[module.mounts]]
+source = ".review/content"
+target = "content"
+[[module.mounts]]
+source = "pages"
+target = "content"
