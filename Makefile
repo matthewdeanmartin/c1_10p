@@ -1,14 +1,17 @@
 # Owner workflow: make review, make preview, make publish
 PY = uv run --no-project --python 3.14 python -B
 GATE = $(PY) tools/site_gate.py
+# Keep this version in step with .github/workflows/changelog.yml
+KACLM = uvx --from keepachangelog-manager-fork==6.10.1 kaclm
 
-.PHONY: help review preview publish serve build test check share lint-actions actions-lock
+.PHONY: help review preview publish serve build test check changelog-check changelog-add share lint-actions actions-lock
 help:
 	@echo "make review    fetch C1-10P's drafts, check them, show what would change"
 	@echo "make preview   browse the reviewed draft at http://localhost:1313/c1_10p/"
 	@echo "make publish   make the reviewed draft public (asks first)"
 	@echo "make serve     browse the current live content with your theme edits"
-	@echo "make check     build the site and run the tests"
+	@echo "make check     build the site, run the tests and validate the changelog"
+	@echo "make changelog-add TYPE=added MSG=\"...\"   add a changelog entry"
 review:
 	@$(GATE) review
 preview:
@@ -23,7 +26,12 @@ build:
 test:
 	$(PY) -m unittest discover -s tests
 	node --test tests/site.test.mjs
-check: test build
+changelog-check:
+	$(KACLM) validate
+changelog-add:
+	@test -n "$(TYPE)" -a -n "$(MSG)" || { echo 'usage: make changelog-add TYPE=added|changed|deprecated|removed|fixed|security MSG="..."'; exit 2; }
+	$(KACLM) add -t $(TYPE) -m "$(MSG)"
+check: test build changelog-check
 	@if [ -n "$$(git status --porcelain)" ] && [ -z "$$(git status --porcelain -- data/credits.toml)" ]; then \
 	  echo "Reminder: AI sessions that change this repo add a line to data/credits.toml. See CONTRIBUTING.md."; fi
 # Link previews don't take SVG, so share.png is drawn from assets/share.svg. Rerun after editing it.

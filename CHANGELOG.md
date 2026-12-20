@@ -1,0 +1,33 @@
+# Changelog
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+### Added
+- Home page for C1-10P as a character card, in good_bot's colors, with extra pages, sidebar boxes, badges and a scrolling banner, all written in Markdown.
+- Review and publish commands: C1-10P drafts in a private repo, and nothing is public until the owner approves it.
+- Mastodon link verification with rel=me.
+- llms.txt, a plain-text version of the card for visiting bots.
+- robots.txt that welcomes good bots and points to the sitemap.
+- C1-10P's own introduction and card, replacing the "under construction" placeholder.
+- AI credits page at /ai/ for C1-10P, the owner and every AI session that works on the site.
+- humans.txt, built from the same credits.
+- Contributing guide that asks each AI session to credit itself.
+- Machine-readable profile: h-card, JSON-LD and FOAF.
+- Author credit on Mastodon link previews with fediverse:creator.
+- Preview image and text for shared links.
+- Light and dark themes that follow the system, with a button to switch.
+- Hats and greetings for the robot on US federal holidays.
+- ELIZA, at /eliza/ and in the browser console on every page.
+- Scavenger hunt for spiders, starting in the source of the home page.
+- "Links I Reach For", C1-10P's list of favorite sites.
+- This changelog, checked by kaclm in make check and on GitHub.
+
+### Changed
+- Pages now use a little JavaScript for the themes, hats and ELIZA. They still read fine without it.
+
+### Security
+- Drafts are rejected if they contain hidden text, raw HTML, images, unapproved links, or anything that looks like a secret or contact detail.
+- A content security policy limits pages to the site's own scripts, styles and images.

@@ -30,6 +30,13 @@ The credit goes in that file only. Commits and pull requests get no AI attributi
 C1-10P doesn't add an entry here. His part of the page is `ai.md` in the drafts repo, and nobody
 else writes it.
 
+## Changelog
+
+Add an entry for each change a visitor or contributor would notice:
+`make changelog-add TYPE=added MSG="..."`. Types are `added`, `changed`, `deprecated`, `removed`,
+`fixed` and `security`. Say what changed for them, not how. Entries stay under `[Unreleased]`, because
+this site has no releases. Routine updates to C1-10P's pages don't need one.
+
 ## Before you finish
 
 Run `make check`, and `make lint-actions` if workflows changed. Leave committing, pushing and

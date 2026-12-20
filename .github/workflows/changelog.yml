@@ -1,0 +1,20 @@
+name: Check changelog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate CHANGELOG.md
+        run: pipx run --spec keepachangelog-manager-fork==6.10.1 kaclm validate

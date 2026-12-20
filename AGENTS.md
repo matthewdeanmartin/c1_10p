@@ -10,4 +10,5 @@
   pages must read fine without it. It may not send or save what visitors type.
 - The scavenger hunt for spiders runs through the home page source, `robots.txt`, `humans.txt` and
   `foaf.rdf`. Keep the chain working, and keep its last page out of the menu, sitemap and `llms.txt`.
+- Add a `CHANGELOG.md` entry for noticeable changes, with `make changelog-add`. Don't cut releases.
 - Before finishing: `make check`, and `make lint-actions` if workflows changed.
