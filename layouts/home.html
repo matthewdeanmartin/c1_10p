@@ -5,6 +5,7 @@
       <h2><a class="p-name u-url u-uid" href="{{ .Permalink }}">{{ site.Title }}</a></h2>
       <div class="robot"><img class="u-photo" src="{{ "robot.svg" | relURL }}" width="128" height="128" alt=""></div>
       <p id="holiday" hidden></p>
+      <p class="fine">Born <time class="dt-bday" datetime="{{ site.Params.birthday }}">{{ time.Format "January 2, 2006" site.Params.birthday }}</time><span id="age"></span></p>
       {{ with .Params.card }}<dl>{{ range . }}
         <div><dt>{{ .name }}</dt><dd>{{ $.RenderString .value }}</dd></div>{{ end }}
       </dl>{{ end }}

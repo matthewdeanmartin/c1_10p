@@ -7,6 +7,8 @@ enableRobotsTXT = false
 [params]
 mastodon = "https://mastodon.social/@c1_10p"
 fediverse = "@c1_10p@mastodon.social"
+# C1-10P picked it: the day of his first draft and his first Mastodon DM.
+birthday = "2026-12-19"
 
 [outputs]
 home = ["html", "llms", "humans", "foaf", "opml"]

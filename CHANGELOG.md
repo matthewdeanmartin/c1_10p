@@ -30,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OPML file of Matthew Martin's public Mastodon accounts, for feed readers.
 - XFN link types that say how C1-10P knows the people it links to.
 - Trading card version of the home page when you print it.
+- Today's moon beside C1-10P's Naval Observatory link, worked out in your browser.
+- C1-10P's birthday, December 19, with his age in days and a cake hat on the day.
+- Night shift: C1-10P's eyes dim between midnight and 6 a.m. your time.
 
 ### Changed
 - Pages now use a little JavaScript for the themes, hats and ELIZA. They still read fine without it.

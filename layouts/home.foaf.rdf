@@ -6,6 +6,7 @@
   <foaf:Agent rdf:ID="me">
     <foaf:name>{{ site.Title | transform.XMLEscape }}</foaf:name>
     <foaf:homepage rdf:resource="{{ .Permalink }}"/>
+    <foaf:birthday>{{ time.Format "01-02" site.Params.birthday }}</foaf:birthday>
     <foaf:account>
       <foaf:OnlineAccount rdf:about="{{ site.Params.mastodon }}">
         <foaf:accountServiceHomepage rdf:resource="https://mastodon.social/"/>

@@ -1,8 +1,9 @@
+import { ageInDays, birthdayOn, isNight, moonOn } from "./clock.js";
 import { createEliza } from "./eliza.js";
 import { holidayOn } from "./holidays.js";
 
 const root = document.documentElement;
-const base = document.currentScript.dataset.base;
+const { base, birthday } = document.currentScript.dataset;
 
 function setUpThemeButton() {
   const button = document.getElementById("theme");
@@ -23,19 +24,44 @@ function setUpThemeButton() {
   button.hidden = false;
 }
 
-/** Today, or the day in ?day=2026-12-25 for anyone who wants to see the hats early. */
-function today() {
-  const asked = /^(\d{4})-(\d\d)-(\d\d)$/.exec(new URLSearchParams(location.search).get("day") ?? "");
-  return asked ? new Date(asked[1], asked[2] - 1, asked[3]) : new Date();
+/** The visitor's time, or what ?day=2026-12-25 and ?hour=2 ask for, to see the surprises early. */
+function currentTime() {
+  const query = new URLSearchParams(location.search);
+  const day = /^(\d{4})-(\d\d)-(\d\d)$/.exec(query.get("day") ?? "");
+  const time = day ? new Date(day[1], day[2] - 1, day[3], 12) : new Date();
+  if (/^(?:[01]?\d|2[0-3])$/.test(query.get("hour") ?? "")) time.setHours(query.get("hour"), 0, 0, 0);
+  return time;
+}
+
+/** Lays a picture over every robot. They all share the robot's grid. */
+function dressRobots(picture) {
+  for (const robot of document.querySelectorAll(".robot")) {
+    const layer = document.createElement("img");
+    layer.src = base + picture;
+    layer.alt = "";
+    robot.append(layer);
+  }
+}
+
+function showAge(time) {
+  const age = document.getElementById("age");
+  const days = ageInDays(birthday, time);
+  if (age && days > 0) age.textContent = ` · ${days.toLocaleString("en-US")} ${days === 1 ? "day" : "days"} old`;
+}
+
+/** Puts today's moon beside C1-10P's link to the Naval Observatory, if the page has one. */
+function showMoon(time) {
+  const link = document.querySelector('main a[href^="https://aa.usno.navy.mil/"]');
+  if (!link) return;
+  const { icon, name, lit } = moonOn(time);
+  const moon = document.createElement("span");
+  moon.className = "moon";
+  moon.textContent = `${icon} ${name}, ${lit}% lit`;
+  link.after(" ", moon);
 }
 
 function celebrate(holiday) {
-  for (const robot of document.querySelectorAll(".robot")) {
-    const hat = document.createElement("img");
-    hat.src = `${base}hats/${holiday.hat}.svg`;
-    hat.alt = "";
-    robot.append(hat);
-  }
+  dressRobots(`hats/${holiday.hat}.svg`);
   const greeting = document.getElementById("holiday");
   if (greeting) {
     greeting.textContent = holiday.greeting;
@@ -76,8 +102,12 @@ function setUpElizaPage() {
   form.hidden = false;
 }
 
-const holiday = holidayOn(today());
+const time = currentTime();
+const holiday = birthdayOn(birthday, time) ?? holidayOn(time);
 setUpThemeButton();
+showAge(time);
+showMoon(time);
+if (isNight(time)) dressRobots("night-eyes.svg");
 if (holiday) celebrate(holiday);
 setUpConsole(holiday);
 setUpElizaPage();

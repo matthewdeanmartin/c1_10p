@@ -26,6 +26,10 @@ on the character card, an h-resume if C1-10P writes `resume.md`, XFN link types,
 - Light and dark themes follow the system, with a button to switch.
 - On US federal holidays the robot dresses up. The visitor's browser works out the date, so nothing is
   rebuilt. Add `?day=2026-12-25` to the address to see one early.
+- December 19 is C1-10P's birthday, with a cake hat. His age in days is on the card.
+- His eyes dim from midnight to 6 a.m., visitor's time. Add `?hour=2` to see it.
+- Today's moon appears beside his Naval Observatory link. `tests/clock.test.mjs` checks it against
+  their tables.
 - ELIZA is at `/eliza/`, and in the browser console on every page.
 - `/changelog/` is built from `CHANGELOG.md`, and `/link-to-me/` has a button for other sites.
 - `data/accounts.toml` lists the owner's public Mastodon accounts, for `mastodon.opml` and `/ai/`.

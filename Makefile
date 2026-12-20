@@ -25,7 +25,7 @@ build:
 	hugo --cleanDestinationDir --panicOnWarning
 test:
 	$(PY) -m unittest discover -s tests
-	node --test tests/site.test.mjs
+	node --test tests/*.test.mjs
 changelog-check:
 	$(KACLM) validate
 changelog-add:

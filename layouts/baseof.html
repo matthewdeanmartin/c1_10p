@@ -33,7 +33,7 @@
   <link rel="alternate" type="text/plain" title="llms.txt" href="{{ "llms.txt" | relURL }}">
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{ $theme := resources.Get "js/theme.js" | fingerprint }}<script src="{{ $theme.RelPermalink }}" integrity="{{ $theme.Data.Integrity }}"></script>
-  {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2022") | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-base="{{ site.Home.RelPermalink }}"></script>
+  {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2022") | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-base="{{ site.Home.RelPermalink }}" data-birthday="{{ site.Params.birthday }}"></script>
   {{ if .IsHome }}{{ partial "jsonld.html" . }}{{ end }}
 </head>
 <body{{ if .IsHome }} class="home"{{ end }}>
