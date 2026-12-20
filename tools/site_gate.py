@@ -11,7 +11,9 @@ drafts commit, message, author or rejected text is copied here.
 import argparse
 import datetime
 import difflib
+import hashlib
 import json
+import tempfile
 import os
 import re
 import shutil
@@ -24,6 +26,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
+RECEIPT = ROOT / ".review" / "receipt.json"
 REVIEW = ROOT / ".review" / "content"
 OWNER_PAGES = {p.name for p in (ROOT / "pages").glob("*.md")}
 PRIVATE_WORDS = ROOT / ".private" / "denylist.txt"
@@ -36,7 +39,7 @@ SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 # One optional folder, panels/. Names are short because a file name can carry data too.
 PATH_OK = re.compile(rf"_index\.md|(?:panels/)?{SLUG}\.md")
 # One-line texts and their longest length. The second group is for the home page only.
-FIELDS = {"title": 120}
+FIELDS = {"title": 120, "description": 160}
 HOME_FIELDS = {"tagline": 120, "marquee": 200, "footer": 300, "not_found": 200}
 MAX_BADGES, BADGE_LENGTH = 12, 120
 MAX_STATS, STAT_NAME_LENGTH, STAT_LENGTH = 24, 30, 160
@@ -260,26 +263,52 @@ def clean_site(files, private=()):
 
 
 def files_in(folder):
-    return {
-        p.relative_to(folder).as_posix(): None if p.is_symlink() else p.read_bytes()
-        for p in folder.rglob("*")
-        if p.is_symlink() or p.is_file()
-    }
+    if folder.is_symlink() or getattr(folder, "is_junction", lambda: False)():
+        sys.exit("Expected an ordinary directory.")
+    files = {}
+    for p in folder.rglob("*"):
+        if len(files) >= MAX_FILES and (p.is_symlink() or not p.is_dir()):
+            sys.exit(f"More than {MAX_FILES} files.")
+        if p.is_symlink() or getattr(p, "is_junction", lambda: False)():
+            data = None
+        elif p.is_file():
+            if p.stat().st_size > MAX_BYTES:
+                sys.exit(f"{ascii(p.name)} exceeds {MAX_BYTES} bytes.")
+            with p.open("rb") as stream:
+                data = stream.read(MAX_BYTES + 1)
+        else:
+            continue
+        files[p.relative_to(folder).as_posix()] = data
+    return files
 
 
 def git(repo, *args):
     return subprocess.run(["git", "-C", str(repo), *args], check=True, stdout=subprocess.PIPE).stdout
 
 
-def files_in_commit(repo, ref):
-    files = {}
-    for entry in git(repo, "ls-tree", "-r", "-z", ref, "--", "content").split(b"\0"):
-        if entry:
-            info, path = entry.split(b"\t", 1)
-            mode, _, blob = info.decode().split()
-            name = path.decode("utf-8", "replace").removeprefix("content/")
-            files[name] = git(repo, "cat-file", "blob", blob) if mode == "100644" else None
-    return files
+def files_in_commit(repo, ref, folder="content"):
+    # Check the entire inventory before reading any blobs. Bound the listing too.
+    entries = []
+    with subprocess.Popen(["git", "-C", str(repo), "ls-tree", "-rlz", ref, "--", folder],
+                          stdout=subprocess.PIPE) as proc:
+        listing = proc.stdout.read(MAX_FILES * 512 + 1)
+        if len(listing) > MAX_FILES * 512:
+            proc.kill()
+            sys.exit("Draft file listing is too large.")
+        if proc.wait():
+            sys.exit("Cannot read draft file listing.")
+    for entry in listing.split(b"\0"):
+        if not entry:
+            continue
+        info, path = entry.split(b"\t", 1)
+        mode, kind, blob, size = info.decode("ascii").split()
+        if len(entries) >= MAX_FILES:
+            sys.exit(f"More than {MAX_FILES} files.")
+        if kind == "blob" and int(size) > MAX_BYTES:
+            sys.exit(f"{ascii(path)[:100]} exceeds {MAX_BYTES} bytes.")
+        entries.append((path.decode("utf-8").removeprefix(folder + "/"), mode, blob))
+    return {name: git(repo, "cat-file", "blob", blob) if mode == "100644" else None
+            for name, mode, blob in entries}
 
 
 def write_site(pages, folder):
@@ -301,8 +330,8 @@ def stop_on(errors):
         sys.exit(f"\nNOT OK: {len(errors)} problem(s). Nothing was staged or published.")
 
 
-def changes():
-    old, new = read_site(CONTENT), read_site(REVIEW)
+def changes(new):
+    old = read_site(CONTENT)
     return [(n, old.get(n, ""), new.get(n, "")) for n in sorted(old | new) if old.get(n) != new.get(n)]
 
 
@@ -319,31 +348,78 @@ def check(args):
     print("OK")
 
 
-def review(_args):
+def fingerprint(pages):
+    return hashlib.sha256(json.dumps(pages, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def head():
+    return git(ROOT, "rev-parse", "HEAD").decode("ascii").strip()
+
+
+def preflight():
+    import bot_check
+    with tempfile.TemporaryDirectory() as tmp:
+        build = subprocess.run(["hugo", "--config", "hugo.toml,preview.toml", "--panicOnWarning",
+                                "--destination", tmp], cwd=ROOT, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, encoding="utf-8")
+        if build.returncode:
+            sys.exit(f"Preview build failed.\n{build.stdout}")
+        stop_on(bot_check.check_build(Path(tmp)))
+
+
+def review(_args, *, desktop=False):
+    RECEIPT.unlink(missing_ok=True)
+    base = head()
+    if git(ROOT, "status", "--porcelain", "--", "content"):
+        sys.exit("Review needs a clean content directory.")
     shutil.rmtree(REVIEW, ignore_errors=True)  # a failed review must not leave an old one publishable
     private = private_words()
     git(DRAFTS, "fetch", "--quiet", "origin")
     pages, errors = clean_site(files_in_commit(DRAFTS, DRAFTS_REF), private)
     stop_on(errors)
     write_site(pages, REVIEW)
-    changed = changes()
+    changed = changes(pages)
     for name, old, new in changed:
         sys.stdout.writelines(
             line if line.endswith("\n") else line + "\n"
             for line in difflib.unified_diff(old.splitlines(True), new.splitlines(True), f"live/{name}", f"draft/{name}")
         )
+    preflight()
+    receipt = {"base": base, "digest": fingerprint(pages)}
+    RECEIPT.write_text(json.dumps(receipt), encoding="utf-8")
     if changed:
-        print(f"\n{len(changed)} page(s) changed. Next: make preview, then make publish.")
+        print(f"\n{len(changed)} page(s) changed.")
+        if not desktop:
+            print("Next: make preview, then make publish.")
     else:
         print("No changes.")
+    return receipt, bool(changed)
 
 
-def publish(_args):
-    if not REVIEW.exists():
+def reviewed_pages(expected=None):
+    if not REVIEW.exists() or not RECEIPT.exists():
         sys.exit("Nothing reviewed. Run make review first.")
-    _, errors = clean_site(files_in(REVIEW), private_words())
+    receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+    files = files_in(REVIEW)
+    pages, errors = clean_site(files, words(PRIVATE_WORDS))
     stop_on(errors)
-    changed = changes()
+    if (receipt != {"base": head(), "digest": fingerprint(pages)}
+            or expected is not None and expected != receipt
+            or any(files[n] != page.encode("utf-8") for n, page in pages.items())):
+        sys.exit("Review or public commit changed. Review again.")
+    return pages
+
+
+def confirm(prompt, answer):
+    try:
+        return sys.stdin.isatty() and input(prompt) == answer
+    except EOFError:
+        return False
+
+
+def publish(_args, *, expected=None, approve=confirm):
+    pages = reviewed_pages(expected)
+    changed = changes(pages)
     if not changed:
         sys.exit("No changes to publish.")
     if git(ROOT, "branch", "--show-current").strip() != b"main":
@@ -355,15 +431,25 @@ def publish(_args):
         sys.exit("main and origin/main differ. Pull or push first, so only this update goes out.")
     for name, old, new in changed:
         print(("new      " if not old else "removed  " if not new else "changed  ") + name)
-    try:
-        # Windows counts the null device as a terminal, hence the EOFError.
-        agreed = sys.stdin.isatty() and input("\nThis makes it PUBLIC. Type publish to go ahead: ") == "publish"
-    except EOFError:
-        agreed = False
-    if not agreed:
+    preflight()
+    if not private_words() and not approve("Type skip to proceed without custom private words: ", "skip"):
         sys.exit("Not published.")
-    write_site(read_site(REVIEW), CONTENT)
+    if not approve("This makes it PUBLIC. Type publish to go ahead: ", "publish"):
+        sys.exit("Not published.")
+    if (git(ROOT, "branch", "--show-current").strip() != b"main"
+            or git(ROOT, "rev-parse", "HEAD") != git(ROOT, "rev-parse", "origin/main")):
+        sys.exit("Branch changed. Review again.")
+    if reviewed_pages(expected) != pages or git(ROOT, "status", "--porcelain", "--", "content"):
+        sys.exit("Files changed. Review again.")
+    if git(ROOT, "diff", "--cached", "--name-only"):
+        sys.exit("Staged files changed. Review again.")
+    write_site(pages, CONTENT)
     git(ROOT, "add", "-A", "--", "content")
+    tree = git(ROOT, "write-tree").decode("ascii").strip()
+    if git(ROOT, "diff", "--cached", "--name-only", "--", ".", ":(exclude)content"):
+        sys.exit("Other files staged. Inspect git status.")
+    if files_in_commit(ROOT, tree) != {n: v.encode("utf-8") for n, v in pages.items()}:
+        sys.exit("Staged content differs from approval. Inspect git status.")
     git(ROOT, "commit", "--quiet", "-m", "Update home page")
     git(ROOT, "push", "--quiet", "origin", "main")
     shutil.rmtree(REVIEW.parent)
@@ -383,7 +469,7 @@ def main():
     try:
         args.run(args)
     except subprocess.CalledProcessError as error:
-        sys.exit(f"git failed: {' '.join(error.cmd[3:])}")
+        sys.exit(f"{error.cmd[0]} failed with status {error.returncode}")
 
 
 if __name__ == "__main__":

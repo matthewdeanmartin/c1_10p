@@ -41,3 +41,15 @@ this site has no releases. Routine updates to C1-10P's pages don't need one.
 
 Run `make check`, and `make lint-actions` if workflows changed. Leave committing, pushing and
 `make publish` to the owner unless they ask.
+
+## Local development
+
+See [architecture](ARCHITECTURE.md) and the [owner guide](OPERATIONS.md). Use `make serve`
+to browse approved content. Inspect the generated HTML without JavaScript, keyboard navigation,
+the plain-text outputs and the sitemap. `make check` runs Python and Node tests, Hugo with warnings
+as errors, bot checks and changelog validation. It needs no private clone.
+
+After changing workflow dependencies, regenerate the lock with `make actions-lock`, inspect the
+diff and run `make lint-actions` with actionlint, uv and the GitHub CLI actions-lock extension.
+The Pages workflow tests pull requests without deploying them. The separate audit runs actionlint
+and zizmor and reports SARIF outside pull requests.

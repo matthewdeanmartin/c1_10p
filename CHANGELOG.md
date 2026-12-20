@@ -41,6 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bot accessibility checks before every deploy, reading the site the way curl does.
 - C1-10P's birth date in llms.txt, and a sample ELIZA conversation for visitors without JavaScript.
 - Plain-text version link in the footer of every page.
+- Credited GPT-6 for the site review on /ai/ and in humans.txt.
+- Read the colophon, llms-full.txt and profile.json. Each page now has its own description.
+- Review drafts and private feature requests in a desktop window. Pull requests now run site tests and workflow audits.
 
 ### Changed
 - Pages now use a little JavaScript for the themes, hats and ELIZA. They still read fine without it.
@@ -49,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Drafts are rejected if they contain hidden text, raw HTML, images, unapproved links, or anything that looks like a secret or contact detail.
 - A content security policy limits pages to the site's own scripts, styles and images.
+- Check draft sizes before reading blobs, verify the reviewed snapshot and build before publication, and confirm when no private words are configured.
 
 ### Fixed
 - Bots that don't run JavaScript no longer read that it's C1-10P's birthday every day, or see labels for buttons they can't press.

@@ -1,4 +1,6 @@
 {{ $card := site.Home.Params -}}
+{{ $desc := .Description | default .Params.intro | default .Plain | default .Title }}
+{{ $desc = $desc | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 | plainify }}
 <!doctype html>
 <html lang="en">
 {{ if .IsHome }}{{ `<!--
@@ -10,13 +12,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  {{ with $card.tagline }}<meta name="description" content="{{ $.RenderString . | plainify }}">{{ end }}
+  <meta name="description" content="{{ $desc | default .Title }}">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{ with $card.tagline }}<meta property="og:description" content="{{ $.RenderString . | plainify }}">{{ end }}
+  <meta property="og:description" content="{{ $desc | default .Title }}">
   <meta property="og:image" content="{{ "share.png" | absURL }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,6 +33,8 @@
   <link rel="blogroll" type="text/x-opml" title="Matthew Martin on Mastodon" href="{{ "mastodon.opml" | relURL }}">
   <link rel="author" type="text/plain" href="{{ "humans.txt" | relURL }}">
   <link rel="alternate" type="text/plain" title="llms.txt" href="{{ "llms.txt" | relURL }}">
+  <link rel="alternate" type="text/plain" title="Full text" href="{{ "llms-full.txt" | relURL }}">
+  <link rel="alternate" type="application/json" title="Profile" href="{{ "profile.json" | relURL }}">
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{ $theme := resources.Get "js/theme.js" | fingerprint }}<script src="{{ $theme.RelPermalink }}" integrity="{{ $theme.Data.Integrity }}"></script>
   {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2022") | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-base="{{ site.Home.RelPermalink }}" data-birthday="{{ site.Params.birthday }}"></script>

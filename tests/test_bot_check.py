@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -23,6 +24,8 @@ class BotCheck(unittest.TestCase):
             "index.html": page(),
             "about/index.html": page(links=""),
             "llms.txt": f"# C1-10P\n{bots.BASE}\n{bots.BASE}about/\n",
+            "llms-full.txt": f"# C1-10P\n{bots.BASE}\n{bots.BASE}about/\n",
+            "profile.json": json.dumps({"@type": "ProfilePage", "url": bots.BASE}),
             "robots.txt": "User-agent: *\nAllow: /\n",
             "humans.txt": "x",
             "foaf.rdf": "<x/>",
@@ -68,6 +71,7 @@ class BotCheck(unittest.TestCase):
     def test_bad_site(self):
         self.assertIn("can't be reached", self.problems(links=""))
         self.assertIn("visible link to llms.txt", self.problems(links='<a href="about/">About</a>'))
+        self.assertIn("missing public page", self.problems(files={"extra/index.html": page(links="")}))
         cases = {
             "doesn't mention": {"llms.txt": f"# C1-10P\n{bots.BASE}\n"},
             "turns away GPTBot": {"robots.txt": "User-agent: GPTBot\nDisallow: /\n"},

@@ -128,7 +128,7 @@ def check_build(site):
                 found.append(f"links to a missing page or file: {link}")
         problems += [f"{name}: {p}" for p in dict.fromkeys(found)]
 
-    missing = [name for name in FOR_BOTS if not (site / name).is_file()]
+    missing = [name for name in [*FOR_BOTS, "profile.json", "llms-full.txt"] if not (site / name).is_file()]
     if missing or BASE not in pages:
         return [*problems, f"missing: {', '.join(missing) or 'index.html'}"]
     for name in FOR_BOTS:
@@ -146,12 +146,31 @@ def check_build(site):
             reached.add(url)
             queue += [urljoin(url, link).split("#")[0] for link in pages[url].links]
     llms = (site / "llms.txt").read_text(encoding="utf-8")
-    locations = ElementTree.parse(site / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
-    for url in sorted(loc.text for loc in locations):
+    try:
+        locations = {loc.text or "" for loc in ElementTree.parse(site / "sitemap.xml").iter(
+            "{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    except ElementTree.ParseError:
+        return problems
+    full = (site / "llms-full.txt").read_text(encoding="utf-8")
+    full_urls = set(full.splitlines())
+    try:
+        profile = json.loads((site / "profile.json").read_text(encoding="utf-8"))
+        if not isinstance(profile, dict) or profile.get("@type") != "ProfilePage" or profile.get("url") != BASE:
+            problems.append("profile.json: expected a ProfilePage for this site")
+    except ValueError:
+        problems.append("profile.json: invalid JSON")
+    excluded = {BASE + "404.html", BASE + "good-spiders-spin-silk/"}
+    for url in sorted(pages.keys() - excluded - locations):
+        problems.append(f"sitemap.xml: missing public page: {url}")
+    for url in sorted(locations & excluded):
+        problems.append(f"sitemap.xml: unexpected page: {url}")
+    for url in sorted(locations):
         if url not in pages:
             problems.append(f"sitemap.xml: lists a missing page: {url}")
         elif url not in reached:
             problems.append(f"{url}: can't be reached by following links from the home page")
+        if url not in full_urls:
+            problems.append(f"llms-full.txt: missing page: {url}")
         if url not in llms:
             problems.append(f"llms.txt: doesn't mention {url}")
     if BASE + "llms.txt" not in {urljoin(BASE, link) for link in pages[BASE].links}:

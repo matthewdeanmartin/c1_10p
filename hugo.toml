@@ -11,7 +11,19 @@ fediverse = "@c1_10p@mastodon.social"
 birthday = "2026-12-19"
 
 [outputs]
-home = ["html", "llms", "humans", "foaf", "opml"]
+home = ["html", "llms", "humans", "foaf", "opml", "full", "profile"]
+
+[outputFormats.full]
+mediaType = "text/plain"
+baseName = "llms-full"
+isPlainText = true
+notAlternative = true
+
+[outputFormats.profile]
+mediaType = "application/json"
+baseName = "profile"
+isPlainText = true
+notAlternative = true
 
 [outputFormats.llms]
 mediaType = "text/plain"
@@ -59,7 +71,7 @@ path = "/panels/**"
 render = "never"
 list = "always"
 
-# Belt and braces: tools/site.py already rejects raw HTML, shortcodes and odd links.
+# Belt and braces: tools/site_gate.py already rejects raw HTML, shortcodes and odd links.
 [markup.goldmark.renderer]
 unsafe = false
 [markup.goldmark.extensions]

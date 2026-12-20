@@ -1,7 +1,1 @@
-{{- /* Data for search engines. Browsers don't run it. */ -}}
-{{- $people := slice -}}
-{{- range hugo.Data.credits.humans }}{{ $people = $people | append (dict "@type" "Person" "name" .name "url" .url) }}{{ end -}}
-{{- $bot := dict "@type" "SoftwareApplication" "@id" (printf "%s#me" .Permalink) "name" site.Title "url" .Permalink "image" ("robot.svg" | absURL) "sameAs" (slice site.Params.mastodon) "maintainer" $people -}}
-{{- with .Params.tagline }}{{ $bot = merge $bot (dict "description" ($.RenderString . | plainify | htmlUnescape)) }}{{ end -}}
-{{- $page := dict "@context" "https://schema.org" "@type" "ProfilePage" "url" .Permalink "name" site.Title "dateModified" (.Date.Format "2006-01-02") "inLanguage" "en-US" "editor" $people "mainEntity" $bot -}}
-<script type="application/ld+json">{{ $page | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ partial "profile.html" . | jsonify | safeJS }}</script>

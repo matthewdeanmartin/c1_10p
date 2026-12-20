@@ -5,6 +5,8 @@
 > {{ with .Params.tagline }}{{ replace . "](/" $site }}{{ else }}The home page of {{ site.Title }}{{ end }}
 
 - Home page: {{ .Permalink }}
+- [Full text]({{ "llms-full.txt" | absURL }})
+- [Profile]({{ "profile.json" | absURL }})
 - Mastodon: {{ site.Params.mastodon }}
 - Born: {{ site.Params.birthday }}
 - Last updated: {{ .Date.Format "2006-01-02" }}

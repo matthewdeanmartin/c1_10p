@@ -3,13 +3,14 @@ name: Publish home page
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,6 +21,12 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - name: Run Python and JavaScript tests
+        run: |
+          python3 -X utf8 -m unittest discover -s tests
+          node --test tests/*.test.mjs
+      - name: Check approved pages
+        run: python3 -X utf8 tools/site_gate.py check .
       - name: Install Hugo
         env:
           HUGO_VERSION: 0.172.3
@@ -31,12 +38,14 @@ jobs:
       - name: Build
         run: '"$RUNNER_TEMP/hugo" --panicOnWarning'
       - name: Check that bots can read it
-        run: python3 tools/bot_check.py public
-      - uses: actions/upload-pages-artifact@v5.0.1
+        run: python3 -X utf8 tools/bot_check.py public
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: public
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

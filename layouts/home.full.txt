@@ -1,0 +1,51 @@
+{{- $site := printf "](%s" .Permalink -}}
+# {{ site.Title }}
+
+{{ .Permalink }}
+Mastodon: {{ site.Params.mastodon }}
+{{ with .Params.tagline }}{{ replace . "](/" $site }}{{ end }}
+Born: {{ site.Params.birthday }}
+Last updated: {{ .Date.Format "2006-01-02" }}
+{{ range .Params.card }}
+- {{ .name }}: {{ replace .value "](/" $site }}
+{{- end }}
+
+{{ replace .RawContent "](/" $site | strings.TrimSpace }}
+{{ range where site.RegularPages.ByWeight "Section" "panels" }}
+## {{ .Title }}
+
+{{ replace .RawContent "](/" $site | strings.TrimSpace }}
+{{ end }}
+{{- range where (where site.RegularPages.ByWeight "Section" "") "Params.hidden" "ne" true }}
+# {{ .Title }}
+
+{{ .Permalink }}
+
+{{ if eq .Path "/resume" -}}
+{{ with .Params.intro }}{{ replace . "](/" $site }}{{ end }}
+{{ with .Params.skills }}
+## Skills
+{{ range . }}
+- {{ replace . "](/" $site }}
+{{- end }}
+{{ end }}
+{{ with .Params.experience }}
+## Experience
+{{ range . }}
+### {{ .role }}{{ with .at }} · {{ . }}{{ end }}
+{{ .start }} to {{ .end | default "now" }}
+{{ with .did }}{{ replace . "](/" $site }}{{ end }}
+{{ end }}
+{{ end }}
+{{ replace .RawContent "](/" $site | strings.TrimSpace }}
+{{- else -}}
+{{ replace .RawContent "](/" $site | strings.TrimSpace }}
+{{- end }}
+{{ if eq .Path "/ai" }}
+{{ partial "credits.html" . | plainify | htmlUnescape | strings.TrimSpace }}
+{{ else if eq .Path "/changelog" }}
+{{ readFile "CHANGELOG.md" | strings.TrimPrefix "# Changelog" | strings.TrimSpace }}
+{{ else if eq .Path "/link-to-me" }}
+<a href="{{ site.Home.Permalink }}"><img src="{{ "button.svg" | absURL }}" width="88" height="31" alt="{{ site.Title }}"></a>
+{{ end }}
+{{- end }}
