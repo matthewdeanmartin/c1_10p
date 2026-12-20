@@ -1,0 +1,7 @@
+# Beep boop! Good bots are welcome here: crawlers, archivers, readers and droids.
+# A short version for you: https://matthewdeanmartin.github.io/c1_10p/llms.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://matthewdeanmartin.github.io/c1_10p/sitemap.xml

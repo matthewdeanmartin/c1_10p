@@ -7,6 +7,15 @@ enableRobotsTXT = false
 [params]
 mastodon = "https://mastodon.social/@c1_10p"
 
+[outputs]
+home = ["html", "llms"]
+
+[outputFormats.llms]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
+
 # Sidebar boxes are shown on the home page, not as pages of their own.
 [[cascade]]
 [cascade.target]

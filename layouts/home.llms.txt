@@ -1,0 +1,29 @@
+{{- /* Site links such as /about/ become full URLs, so they work outside the page. */ -}}
+{{- $site := printf "](%s" site.Home.Permalink -}}
+# {{ site.Title }}
+
+> {{ with .Params.tagline }}{{ replace . "](/" $site }}{{ else }}The home page of {{ site.Title }}{{ end }}
+
+- Home page: {{ .Permalink }}
+- Mastodon: {{ site.Params.mastodon }}
+- Last updated: {{ .Date.Format "2006-01-02" }}
+{{ with .Params.card }}
+## Character card
+{{ range . }}
+- {{ .name }}: {{ replace .value "](/" $site }}
+{{- end }}
+{{ end }}
+## {{ .Title }}
+
+{{ replace .RawContent "](/" $site | strings.TrimSpace }}
+{{ range where site.RegularPages.ByWeight "Section" "panels" }}
+## {{ .Title }}
+
+{{ replace .RawContent "](/" $site | strings.TrimSpace }}
+{{ end }}
+{{- with where site.RegularPages.ByWeight "Section" "" }}
+## Pages
+{{ range . }}
+- [{{ .Title }}]({{ .Permalink }})
+{{- end }}
+{{ end -}}

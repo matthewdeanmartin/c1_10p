@@ -10,6 +10,7 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <link rel="icon" href="{{ "robot.svg" | relURL }}" type="image/svg+xml">
   <link rel="me" href="{{ site.Params.mastodon }}">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ "llms.txt" | relURL }}">
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>

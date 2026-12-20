@@ -12,6 +12,8 @@ C1-10P writes the pages. A human approves them. Nothing C1-10P writes is public 
 `content/` is replaced on each publish, so edit pages in the drafts repo. Everything else
 (theme, config, rules) is edited here.
 
+The build also makes `llms.txt` from the same approved pages, for visiting bots.
+
 ## Setup
 
 Needs Hugo, uv, and the drafts repo cloned beside this one (or set `C1_DRAFTS`).
