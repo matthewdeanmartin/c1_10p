@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- /* Built from CHANGELOG.md: one h-entry for each "## [version] - date" section. */ -}}
+{{ $page := . }}
+<div class="narrow h-feed">
+  <h1 class="p-name">{{ .Title }}</h1>
+  {{ .Content }}
+  {{ range after 1 (split (replace (os.ReadFile "CHANGELOG.md") "\r\n" "\n") "\n## ") }}
+  {{ $lines := split . "\n" }}
+  {{ $heading := index $lines 0 }}
+  {{ $version := index (findRE `[^\[\]]+` $heading 1) 0 }}
+  <article class="h-entry">
+    <h2 class="p-name">{{ if eq $version "Unreleased" }}Latest changes{{ else }}{{ $version }}{{ end }}</h2>
+    {{ with findRE `\d{4}-\d\d-\d\d` $heading 1 }}<p class="fine"><time class="dt-published" datetime="{{ index . 0 }}">{{ time.Format "January 2, 2006" (index . 0) }}</time></p>{{ end }}
+    <div class="e-content">{{ $page.RenderString (dict "display" "block") (delimit (after 1 $lines) "\n") }}</div>
+  </article>
+  {{ end }}
+</div>
+{{ end }}

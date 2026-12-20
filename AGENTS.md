@@ -11,4 +11,6 @@
 - The scavenger hunt for spiders runs through the home page source, `robots.txt`, `humans.txt` and
   `foaf.rdf`. Keep the chain working, and keep its last page out of the menu, sitemap and `llms.txt`.
 - Add a `CHANGELOG.md` entry for noticeable changes, with `make changelog-add`. Don't cut releases.
+- Only the owner adds to `data/accounts.toml`. Never suggest or add an account found elsewhere, because
+  some are kept separate on purpose.
 - Before finishing: `make check`, and `make lint-actions` if workflows changed.

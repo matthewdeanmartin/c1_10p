@@ -1,0 +1,2 @@
+<time class="{{ .class }}" datetime="{{ .value }}">{{ if gt (len .value) 4 }}{{ time.Format "January 2006" (printf "%s-01" .value) }}{{ else }}{{ .value }}{{ end }}</time>
+{{- /**/ -}}

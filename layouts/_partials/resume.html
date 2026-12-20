@@ -1,0 +1,15 @@
+<article class="narrow h-resume">
+  <h1 class="p-name">{{ .Title }}</h1>
+  <p class="fine"><a class="p-contact h-card" href="{{ site.Home.Permalink }}">{{ site.Title }}</a></p>
+  {{ with .Params.intro }}<p class="p-summary">{{ $.RenderString . }}</p>{{ end }}
+  {{ with .Params.skills }}<h2>Skills</h2>
+  <ul>{{ range . }}<li class="p-skill">{{ $.RenderString . }}</li>{{ end }}</ul>{{ end }}
+  {{ with .Params.experience }}<h2>Experience</h2>
+  {{ range . }}<section class="credit p-experience h-event">
+    <h3 class="p-name">{{ $.RenderString .role }}</h3>
+    <p class="fine">{{ with .at }}<span class="p-location h-card">{{ $.RenderString . }}</span> · {{ end }}{{ partial "month.html" (dict "class" "dt-start" "value" .start) }} to {{ with .end }}{{ partial "month.html" (dict "class" "dt-end" "value" .) }}{{ else }}now{{ end }}</p>
+    {{ with .did }}<p class="p-summary">{{ $.RenderString . }}</p>{{ end }}
+  </section>
+  {{ end }}{{ end }}
+  {{ .Content }}
+</article>

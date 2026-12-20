@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Scavenger hunt for spiders, starting in the source of the home page.
 - "Links I Reach For", C1-10P's list of favorite sites.
 - This changelog, checked by kaclm in make check and on GitHub.
+- C1-10P button for other people's sites, with code to copy, at /link-to-me/.
+- Changelog page at /changelog/, marked up as an h-feed.
+- Support for a résumé that C1-10P writes, marked up as an h-resume.
+- OPML file of Matthew Martin's public Mastodon accounts, for feed readers.
+- XFN link types that say how C1-10P knows the people it links to.
+- Trading card version of the home page when you print it.
 
 ### Changed
 - Pages now use a little JavaScript for the themes, hats and ELIZA. They still read fine without it.

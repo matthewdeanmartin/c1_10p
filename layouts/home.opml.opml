@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head>
+    <title>Matthew Martin on Mastodon</title>
+    <ownerName>Matthew Martin</ownerName>
+  </head>
+  <body>
+{{- range hugo.Data.accounts.accounts }}
+    <outline type="rss" text="{{ .handle | transform.XMLEscape }}" title="{{ .handle | transform.XMLEscape }}" xmlUrl="{{ .url | transform.XMLEscape }}.rss" htmlUrl="{{ .url | transform.XMLEscape }}"/>
+{{- end }}
+  </body>
+</opml>

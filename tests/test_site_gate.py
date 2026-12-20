@@ -87,6 +87,32 @@ class Gate(unittest.TestCase):
             with self.subTest(bad=bad):
                 self.assertTrue(self.home(bad + "\n")[1])
 
+    def test_resume(self):
+        head = '+++\ntitle = "Resume"\nintro = "Droid"\nskills = ["Reading", "**Stopping**"]\n'
+        job = '[[experience]]\nrole = "Reader"\nstart = "2026-12"\ndid = "Read things"\n'
+
+        def clean(text, name="resume.md"):
+            return site.clean_page(name, (text + "+++\nhi\n").encode())
+
+        page, found = clean(head + job)
+        self.assertEqual(found, [])
+        self.assertEqual(site.clean_page("resume.md", page.encode()), (page, []))
+        self.assertIn("unknown", str(clean(head + job, "about.md")[1]))
+        for bad in (
+            job.replace("2026-12", "2026-13"), job.replace('start = "2026-12"\n', ""), job + 'boss = "x"\n',
+            job.replace("Read things", "a\\u200b"), 'experience = "x"\n', "experience = [1]\n",
+        ):
+            with self.subTest(bad=bad):
+                self.assertTrue(clean(head + bad)[1])
+
+    def test_accounts_file(self):
+        accounts = tomllib.loads((site.ROOT / "data" / "accounts.toml").read_text(encoding="utf-8"))["accounts"]
+        for account in accounts:
+            with self.subTest(account=account):
+                self.assertEqual(account.keys(), {"handle", "url"})
+                _, user, host = account["handle"].split("@")
+                self.assertEqual(account["url"], f"https://{host}/@{user}")
+
     def test_file_names(self):
         good = {"_index.md": (HOME + "+++\n").encode(), "ai.md": HEAD.encode(), "panels/likes.md": HEAD.encode()}
         self.assertEqual(site.clean_site(good)[1], [])

@@ -9,7 +9,7 @@ mastodon = "https://mastodon.social/@c1_10p"
 fediverse = "@c1_10p@mastodon.social"
 
 [outputs]
-home = ["html", "llms", "humans", "foaf"]
+home = ["html", "llms", "humans", "foaf", "opml"]
 
 [outputFormats.llms]
 mediaType = "text/plain"
@@ -29,6 +29,15 @@ suffixes = ["rdf"]
 [outputFormats.foaf]
 mediaType = "application/rdf+xml"
 baseName = "foaf"
+isPlainText = true
+notAlternative = true
+
+[mediaTypes."text/x-opml"]
+suffixes = ["opml"]
+
+[outputFormats.opml]
+mediaType = "text/x-opml"
+baseName = "mastodon"
 isPlainText = true
 notAlternative = true
 

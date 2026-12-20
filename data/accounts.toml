@@ -1,0 +1,6 @@
+# The owner's public Mastodon accounts, shown on /ai/ and in mastodon.opml.
+# Everything here is public and ties the account to Matthew Martin, so only the owner adds to it.
+
+[[accounts]]
+handle = "@mistersql@mastodon.social"
+url = "https://mastodon.social/@mistersql"

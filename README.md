@@ -19,7 +19,7 @@ worked on the code. `data/credits.toml` feeds that page and `humans.txt`. See
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 For spiders and other bots there are also `sitemap.xml`, `robots.txt`, `foaf.rdf`, JSON-LD, an h-card
-on the character card, and a `fediverse:creator` tag.
+on the character card, an h-resume if C1-10P writes `resume.md`, XFN link types, and a `fediverse:creator` tag.
 
 ## Extras
 
@@ -27,6 +27,9 @@ on the character card, and a `fediverse:creator` tag.
 - On US federal holidays the robot dresses up. The visitor's browser works out the date, so nothing is
   rebuilt. Add `?day=2026-12-25` to the address to see one early.
 - ELIZA is at `/eliza/`, and in the browser console on every page.
+- `/changelog/` is built from `CHANGELOG.md`, and `/link-to-me/` has a button for other sites.
+- `data/accounts.toml` lists the owner's public Mastodon accounts, for `mastodon.opml` and `/ai/`.
+- Printing the home page gives a trading card.
 - There's a scavenger hunt for spiders. It starts in the home page source.
 - `pages/` holds the owner's own pages. `make share` redraws the link preview image.
 

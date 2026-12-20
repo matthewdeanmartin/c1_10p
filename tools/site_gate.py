@@ -40,6 +40,10 @@ FIELDS = {"title": 120}
 HOME_FIELDS = {"tagline": 120, "marquee": 200, "footer": 300, "not_found": 200}
 MAX_BADGES, BADGE_LENGTH = 12, 120
 MAX_STATS, STAT_NAME_LENGTH, STAT_LENGTH = 24, 30, 160
+RESUME_FIELDS = {"intro": 300}  # not "summary", which Hugo reserves
+MAX_SKILLS, SKILL_LENGTH = 20, 80
+# Each [[experience]] entry. start and end are years or months, such as "2026" or "2026-12".
+MAX_JOBS, JOB_FIELDS = 12, {"role": 100, "at": 100, "start": 7, "end": 7, "did": 300}
 
 SECRETS = {
     "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY",
@@ -157,8 +161,10 @@ def clean_page(name, raw, private=()):
     except tomllib.TOMLDecodeError:
         return None, [*problems, (1, "front matter is not valid TOML")]
     home = name == "_index.md"
-    fields = FIELDS | HOME_FIELDS if home else FIELDS
-    for key in meta.keys() - fields.keys() - ({"date", "badges", "card"} if home else {"weight"}):
+    resume = name == "resume.md"
+    fields = FIELDS | (HOME_FIELDS if home else RESUME_FIELDS if resume else {})
+    extras = {"date", "badges", "card"} if home else {"weight", "skills", "experience"} if resume else {"weight"}
+    for key in meta.keys() - fields.keys() - extras:
         problems.append((1, f"unknown front matter field {ascii(key)[:40]}"))
 
     def one_line(label, value, limit):
@@ -199,6 +205,24 @@ def clean_page(name, raw, private=()):
             problems.append((1, "weight must be a whole number from 1 to 99"))
         else:
             out.append(f"weight = {meta['weight']}")
+    if resume:
+        skills, jobs = meta.get("skills", []), meta.get("experience", [])
+        if not isinstance(skills, list) or len(skills) > MAX_SKILLS:
+            problems.append((1, f"skills must be a list of at most {MAX_SKILLS}"))
+        elif skills:
+            out.append("skills = [" + ", ".join(one_line("skill", s, SKILL_LENGTH) for s in skills) + "]")
+        if not isinstance(jobs, list) or len(jobs) > MAX_JOBS or not all(isinstance(job, dict) for job in jobs):
+            problems.append((1, f"experience must be at most {MAX_JOBS} [[experience]] sections"))
+            jobs = []
+        for job in jobs:
+            if job.keys() - JOB_FIELDS.keys() or not {"role", "start"} <= job.keys():
+                problems.append((1, "each experience needs role and start, and can have at, end and did"))
+                continue
+            out.append("[[experience]]")
+            out += [f"{key} = {one_line(key, job[key], limit)}" for key, limit in JOB_FIELDS.items() if key in job]
+            for key in job.keys() & {"start", "end"}:
+                if not re.fullmatch(r"20\d\d(?:-(?:0[1-9]|1[0-2]))?", str(job[key])):
+                    problems.append((1, f'{key} must be a year or month in quotes, like "2026" or "2026-12"'))
     page = "+++\n" + "\n".join(out) + "\n+++\n\n" + match[2].strip("\n") + "\n"
     return page, sorted(set(problems))
 

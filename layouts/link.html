@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article class="narrow">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <p><a href="{{ site.Home.Permalink }}"><img src="{{ "button.svg" | relURL }}" width="88" height="31" alt="{{ site.Title }}"></a></p>
+  <pre tabindex="0"><code>{{ printf "<a href=%q><img src=%q width=\"88\" height=\"31\" alt=%q></a>" site.Home.Permalink ("button.svg" | absURL) site.Title }}</code></pre>
+</article>
+{{ end }}

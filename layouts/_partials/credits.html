@@ -1,10 +1,11 @@
 <h2>The human</h2>
 {{ range hugo.Data.credits.humans }}<section class="credit">
-  <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+  <h3><a rel="contact colleague co-worker" href="{{ .url }}">{{ .name }}</a></h3>
   <p class="fine">{{ .role }}</p>
   <p>{{ .line }}</p>
 </section>
 {{ end }}
+<p>Matthew on Mastodon: {{ range hugo.Data.accounts.accounts }}<a rel="contact colleague co-worker" href="{{ .url }}">{{ .handle }}</a>, {{ end }}or <a href="{{ "mastodon.opml" | relURL }}">an OPML file</a> for your feed reader.</p>
 <h2>The build crew</h2>
 <p>Each entry is one working session, credited in its own words. The same model can appear more than once.</p>
 <ol class="crew">

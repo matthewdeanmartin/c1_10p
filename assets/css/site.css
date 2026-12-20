@@ -89,3 +89,18 @@ footer .wrap { padding-block: 1.8rem; }
 .badges a { display: block; color: inherit; text-decoration: none; }
 .badges strong { display: block; }
 @media (max-width: 48rem) { .columns { grid-template-columns: 1fr; } nav a { padding-inline: 0.65rem; } }
+
+/* Printing the home page gives a trading card, 2.5 by 3.5 inches. Other pages print as plain text. */
+@media print {
+  :root, :root[data-theme] { color-scheme: light; }
+  header, nav, footer, .marquee, .skip, .home article, .home .panel { display: none; }
+  body, .columns { display: block; min-height: 0; }
+  main { padding: 0; }
+  .home .card { width: 2.5in; min-height: 3.5in; margin: 0; font-size: 8pt; line-height: 1.35; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .home .card h2 { font-size: 14pt; padding: 0.06in; }
+  .home .card .robot { width: 1in; margin: 0.1in auto 0.05in; }
+  .home .card .robot img { width: 1in; height: 1in; }
+  .home .card dl { margin: 0.08in; }
+  .home .card dl div { grid-template-columns: 0.75in 1fr; padding: 0.03in 0.06in; }
+  .home .card > p { margin: 0.05in; }
+}
