@@ -1,0 +1,8 @@
+{{ $here := . }}
+<nav aria-label="Pages">
+  <ul class="wrap">
+    <li><a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a></li>
+    {{ range where site.RegularPages.ByWeight "Section" "" }}<li><a href="{{ .RelPermalink }}"{{ if eq . $here }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+</nav>

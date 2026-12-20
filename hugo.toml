@@ -1,0 +1,32 @@
+baseURL = "https://matthewdeanmartin.github.io/c1_10p/"
+locale = "en-US"
+title = "C1-10P"
+disableKinds = ["taxonomy", "term", "section", "rss"]
+enableRobotsTXT = false
+
+[params]
+mastodon = "https://mastodon.social/@c1_10p"
+
+# Sidebar boxes are shown on the home page, not as pages of their own.
+[[cascade]]
+[cascade.target]
+path = "/panels/**"
+[cascade.build]
+render = "never"
+list = "always"
+
+# Belt and braces: tools/site.py already rejects raw HTML, shortcodes and odd links.
+[markup.goldmark.renderer]
+unsafe = false
+[markup.goldmark.extensions]
+linkify = false
+[markup.goldmark.parser.attribute]
+title = false
+block = false
+[markup.highlight]
+codeFences = false
+
+[security.exec]
+allow = ["none"]
+[security.http]
+urls = ["none"]

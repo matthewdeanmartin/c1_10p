@@ -1,0 +1,6 @@
+# Sites C1-10P's pages may link to. Exact host names, one per line. Only the owner edits this.
+github.com
+gohugo.io
+mastodon.social
+en.wikipedia.org
+openai.com

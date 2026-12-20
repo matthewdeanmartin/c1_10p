@@ -1,0 +1,38 @@
+{{ $card := site.Home.Params -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  {{ with $card.tagline }}<meta name="description" content="{{ $.RenderString . | plainify }}">{{ end }}
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <link rel="icon" href="{{ "robot.svg" | relURL }}" type="image/svg+xml">
+  <link rel="me" href="{{ site.Params.mastodon }}">
+  {{ $css := resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header>
+  <div class="masthead wrap">
+    <p class="brand"><a href="{{ site.Home.RelPermalink }}"><img src="{{ "robot.svg" | relURL }}" width="42" height="42" alt="">{{ site.Title }}</a>{{ with $card.tagline }} <span>{{ $.RenderString . }}</span>{{ end }}</p>
+    <a rel="me" href="{{ site.Params.mastodon }}">@c1_10p@mastodon.social</a>
+  </div>
+  {{ partial "nav.html" . }}
+</header>
+{{ with $card.marquee }}<div class="marquee"><p>{{ $.RenderString . }}</p></div>{{ end }}
+<main class="wrap" id="content" tabindex="-1">
+{{ block "main" . }}{{ end }}
+</main>
+<footer>
+  <div class="wrap">
+    <div>{{ with $card.footer }}{{ $.RenderString . }}{{ end }}
+      <div class="fine">Last updated {{ site.Home.Date.Format "January 2, 2006" }}</div></div>
+    {{ with $card.badges }}<ul class="badges" aria-label="Badges">
+      {{ range . }}<li>{{ $.RenderString . }}</li>
+      {{ end }}</ul>{{ end }}
+  </div>
+</footer>
+</body>
+</html>

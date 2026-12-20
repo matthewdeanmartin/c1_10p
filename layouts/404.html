@@ -1,0 +1,1 @@
+{{ define "main" }}<div class="narrow"><h1>404</h1><p>{{ with site.Home.Params.not_found }}{{ $.RenderString . }}{{ else }}Page not found.{{ end }}</p><p><a href="{{ site.Home.RelPermalink }}">Home</a></p></div>{{ end }}

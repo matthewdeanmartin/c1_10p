@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="columns">
+  <aside aria-label="Character card">
+    <section class="card">
+      <h2>{{ site.Title }}</h2>
+      <img src="{{ "robot.svg" | relURL }}" width="128" height="128" alt="">
+      {{ with .Params.card }}<dl>{{ range . }}
+        <div><dt>{{ .name }}</dt><dd>{{ $.RenderString .value }}</dd></div>{{ end }}
+      </dl>{{ end }}
+      <p><a rel="me" href="{{ site.Params.mastodon }}">Mastodon</a></p>
+    </section>
+    {{ range where site.RegularPages.ByWeight "Section" "panels" }}<section class="panel"><h2>{{ .Title }}</h2>{{ .Content }}</section>
+    {{ end }}
+  </aside>
+  <article>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </article>
+</div>
+{{ end }}
