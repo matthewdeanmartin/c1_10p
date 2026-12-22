@@ -16,5 +16,9 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+
       - name: Validate CHANGELOG.md
-        run: pipx run --spec keepachangelog-manager-fork==6.10.1 kaclm validate
+        run: uvx --from keepachangelog-manager-fork==6.11.0 kaclm validate
